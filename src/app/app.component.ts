@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
+import { TasksPageComponent } from './pages/tasks/tasks-page/tasks-page.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.sass'
+  imports: [
+    CommonModule,
+    TasksPageComponent
+  ],
+  template: `
+    <app-tasks-page></app-tasks-page>
+  `
 })
-export class AppComponent {
-  title = 'todoApp';
-}
+export class AppComponent {}

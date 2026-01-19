@@ -1,0 +1,56 @@
+<ul class="task-list">
+  <li class="task-item" *ngFor="let task of tasks">
+
+    <!-- IZQUIERDA -->
+    <div class="left">
+      <input
+        type="checkbox"
+        [checked]="task.completed"
+        (change)="toggle(task)"
+      />
+      <span class="title">{{ task.title }}</span>
+    </div>
+
+    <!-- CENTRO -->
+    <div class="center">
+      <p *ngIf="editTaskId !== task._id">
+        {{ task.description || 'Sin descripción' }}
+      </p>
+
+      <textarea
+        *ngIf="editTaskId === task._id"
+        [(ngModel)]="editDescription"
+        rows="2">
+      </textarea>
+    </div>
+
+    <!-- DERECHA -->
+    <div class="actions">
+
+      <!-- EDITAR -->
+      <button
+        class="btn edit"
+        *ngIf="editTaskId !== task._id"
+        (click)="startEdit(task)">
+        ✏
+      </button>
+
+      <!-- GUARDAR -->
+      <button
+        class="btn save"
+        *ngIf="editTaskId === task._id"
+        (click)="saveEdit(task)">
+        💾
+      </button>
+
+      <!-- ELIMINAR -->
+      <button
+        class="btn delete"
+        (click)="delete(task._id!)">
+        🗑
+      </button>
+
+    </div>
+
+  </li>
+</ul>

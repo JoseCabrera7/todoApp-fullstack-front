@@ -1,0 +1,17 @@
+<form (ngSubmit)="saveTask()">
+  <input
+    type="text"
+    [(ngModel)]="task.title"
+    name="title"
+    placeholder="Título"
+    required
+  />
+
+  <textarea
+    [(ngModel)]="task.description"
+    name="description"
+    placeholder="Descripción"
+  ></textarea>
+
+  <button type="submit">Agregar</button>
+</form>
